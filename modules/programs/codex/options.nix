@@ -247,7 +247,7 @@ in
         {file}`<skills-dir>/` itself as a normal directory so unmanaged
         skills can coexist.
 
-        Home Manager manages skills under {file}`CODEX_HOME/skills`
+        Home Manager manages skills under {file}`$CODEX_HOME/skills`
         (typically {file}`~/.codex/skills`, or
         {file}`~/.config/codex/skills` when
         {option}`home.preferXdgDirectories` is enabled).
