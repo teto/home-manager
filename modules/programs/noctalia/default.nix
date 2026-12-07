@@ -95,21 +95,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    programs.noctalia.settings =
-      let
-        calendars = lib.filterAttrs (
-          _: account: account.noctalia.enable && account.local.type == "filesystem"
-        ) config.accounts.calendar.accounts;
-      in
-      lib.mkIf (calendars != { }) {
-        calendar.enabled = lib.mkDefault true;
-        calendar.account = lib.mapAttrs (_: account: {
-          name = lib.mkDefault account.name;
-          type = lib.mkDefault "vdir";
-          path = lib.mkDefault account.local.path;
-          color = lib.mkDefault "primary";
-        }) calendars;
-      };
+    # programs.noctalia.settings =
 
     assertions = [
       (lib.hm.assertions.assertPlatform "programs.noctalia" pkgs lib.platforms.linux)
@@ -143,7 +129,28 @@ in
     home.packages = lib.optional (cfg.package != null) cfg.package;
 
     xdg = {
-      configFile = lib.mkMerge [
+      configFile =
+      let
+        calendars = lib.filterAttrs (
+          _: account: account.noctalia.enable && account.local.type == "filesystem"
+        ) config.accounts.calendar.accounts;
+
+        calendar.enabled = lib.mkDefault true;
+        calendar.account = lib.mapAttrs (_: account: {
+          name = lib.mkDefault account.name;
+          type = lib.mkDefault "vdir";
+          path = lib.mkDefault account.local.path;
+          color = lib.mkDefault "primary";
+        }) calendars;
+
+      in
+
+        lib.mkMerge [
+      (lib.mkIf (calendars != { }) (let
+      in {
+        "noctalia/calendars.toml".source = generateToml "calendars.toml" calendar;
+      }))
+
         (lib.mkIf (cfg.settings != { }) {
           "noctalia/config.toml".source =
             let
