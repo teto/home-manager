@@ -32,6 +32,7 @@ builtins.mapAttrs
     "${name}-profiles-containers-id-zero" = ./profiles/containers/id-zero.nix;
     "${name}-profiles-desktop-entry" = ./profiles/desktop-entry;
     "${name}-profiles-duplicate-ids" = ./profiles/duplicate-ids.nix;
+    "${name}-profiles-missing-id" = ./profiles/missing-id.nix;
     "${name}-profiles-extensions" = ./profiles/extensions;
     "${name}-profiles-extensions-assertions" = ./profiles/extensions/assertions.nix;
     "${name}-profiles-extensions-extensible" = ./profiles/extensions/extensible.nix;
